@@ -54,4 +54,9 @@ void main() {
     expect(calculator.add('2,1001'), 2);
   });
 
+  test('ignores empty parts between delimiters', () {
+    expect(calculator.add('1,,3'), 4);
+  });
+
+
 }
