@@ -1,12 +1,15 @@
 class StringCalculator {
+
+  int _parse(String s) => int.parse(s);
+
   int add(String numbers) {
     if (numbers.isEmpty) return 0;
 
     if (numbers.contains(',')) {
       final parts = numbers.split(',');
-      return int.parse(parts[0]) + int.parse(parts[1]);
+      return _parse(parts[0]) + _parse(parts[1]);
     }
 
-    return int.parse(numbers);
+    return _parse(numbers);
   }
 }
