@@ -17,8 +17,7 @@ class StringCalculator {
     final negativeNumbers = values.where((n) => n < 0).toList();
 
     if (negativeNumbers.isNotEmpty) {
-      final firstNegative = negativeNumbers.first;
-      throw Exception('negative numbers not allowed $firstNegative');
+       throw Exception('negative numbers not allowed ${negativeNumbers.join(',')}');
     }
 
     return values.fold(0, (sum, n) => sum + n);
