@@ -31,5 +31,14 @@ void main() {
   test('custom delimiter is supported', () {
     expect(calculator.add('//;\n1;2'), 3);
   });
-  
+
+  test('negative number throws exception with number in message', () {
+    expect(
+      () => calculator.add('-1,2'),
+      throwsA(predicate((e) =>
+          e is Exception &&
+          e.toString().contains('negative numbers not allowed -1'))),
+    );
+  });
+
 }
