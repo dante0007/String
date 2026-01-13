@@ -14,10 +14,11 @@ class StringCalculator {
     }
 
     final values = payload.split(delimiterPattern).map(int.parse).toList();
-    final negatives = values.where((n) => n < 0).toList();
+    final negativeNumbers = values.where((n) => n < 0).toList();
 
-    if (negatives.isNotEmpty) {
-      throw Exception('negative numbers not allowed ${negatives.first}');
+    if (negativeNumbers.isNotEmpty) {
+      final firstNegative = negativeNumbers.first;
+      throw Exception('negative numbers not allowed $firstNegative');
     }
 
     return values.fold(0, (sum, n) => sum + n);
