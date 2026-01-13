@@ -13,13 +13,23 @@ class StringCalculator {
       delimiterPattern = RegExp('${RegExp.escape(customDelimiter)}|\n');
     }
 
-    final values = payload.split(delimiterPattern).map(int.parse).toList();
-    final negativeNumbers = values.where((n) => n < 0).toList();
+    int sum = 0;
+    final negatives = <int>[];
 
-    if (negativeNumbers.isNotEmpty) {
-       throw Exception('negative numbers not allowed ${negativeNumbers.join(',')}');
+    for (final part in payload.split(delimiterPattern)) {
+      final value = int.parse(part);
+
+      if (value < 0) {
+        negatives.add(value);
+      } else {
+        sum += value;
+      }
     }
 
-    return values.fold(0, (sum, n) => sum + n);
+    if (negatives.isNotEmpty) {
+      throw Exception('negative numbers not allowed ${negatives.join(',')}');
+    }
+
+    return sum;
   }
 }
