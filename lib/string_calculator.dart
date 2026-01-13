@@ -17,7 +17,10 @@ class StringCalculator {
     final negatives = <int>[];
 
     for (final part in payload.split(delimiterPattern)) {
-      final value = int.parse(part);
+      final token = part.trim();
+      if (token.isEmpty) continue;
+
+      final value = int.parse(token);
 
       if (value < 0) {
         negatives.add(value);
