@@ -21,7 +21,7 @@ class StringCalculator {
 
       if (value < 0) {
         negatives.add(value);
-      } else {
+      } else if (value <= 1000) {
         sum += value;
       }
     }
