@@ -2,9 +2,7 @@ class StringCalculator {
   int add(String numbers) {
     if (numbers.isEmpty) return 0;
 
-    final tokens = numbers.split(',');
-    final values = tokens.map(int.parse);
-
-    return values.fold(0, (sum, value) => sum + value);
+    final parts = numbers.split(RegExp(r'[,\n]'));
+    return parts.map(int.parse).fold(0, (sum, n) => sum + n);
   }
 }
